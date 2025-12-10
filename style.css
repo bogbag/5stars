@@ -1,0 +1,191 @@
+/* ============================
+   IMPORT INTER CUSTOM FONT
+   ============================ */
+@font-face {
+  font-family: "InterCustom";
+  src: url("Inter_24pt-Medium.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "InterCustom";
+  src: url("Inter_24pt-SemiBold.ttf") format("truetype");
+  font-weight: 600;
+  font-style: normal;
+}
+
+* {
+  box-sizing: border-box;
+  font-family: "InterCustom", "Helvetica", "Arial", sans-serif;
+}
+
+/* ===== Base: Mobile-first ===== */
+
+* {
+  box-sizing: border-box;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+    sans-serif;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: stretch;
+  background: #050814;
+  color: #f5f5f5;
+}
+
+.app-container {
+  width: 100%;
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 16px;
+}
+
+.card {
+  background: #111827;
+  border-radius: 16px;
+  padding: 16px 18px;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.6);
+}
+
+/* Titles / Text */
+h1, h2, h3 { margin-top: 0; }
+
+.section-title { font-size: 20px; margin-bottom: 8px; }
+
+.muted { color: #9ca3af; font-size: 13px; line-height: 1.5; }
+
+/* Buttons */
+button {
+  border: none; padding: 10px 18px; border-radius: 999px;
+  font-size: 14px; cursor: pointer; background: #ec4899; color: white;
+  font-weight: 600; width:100%; transition: .1s;
+}
+button:hover { transform: translateY(-1px); opacity:.95; }
+button:disabled { opacity:.4; cursor:not-allowed; }
+
+.btn-row { margin-top:20px; display:flex; flex-direction:column; gap:10px; }
+
+/* Screens */
+.screen { display:none; }
+.screen.active { display:block; }
+
+/* Zones */
+.zones-grid { margin-top:16px; display:flex; flex-direction:column; gap:10px; }
+.zone-btn {
+  background:#344154; border-radius:12px; padding:14px; font-size:13px;
+  border:2px solid transparent; cursor:pointer; transition:.15s;
+}
+.zone-btn strong{ font-size:14px; }
+.zone-btn:hover { transform:translateY(-1px); }
+.zone-btn.selected { border-color:#4e82af; background:#111827; }
+
+/* Form */
+label{ display:block; margin-top:16px; font-size:13px; }
+input[type=text]{
+  width:100%; padding:10px 12px; margin-top:6px; border-radius:10px;
+  border:1px solid #4b5563; background:#020617; color:white; font-size:14px;
+}
+
+/* Ticket */
+.ticket-wrapper{ 
+  display:flex; 
+  flex-direction:column; 
+  gap:12px; 
+  align-items:center;
+}
+
+.ticket{
+  position:relative;
+  width:100%;
+  max-width:420px;
+  aspect-ratio:2/1;
+  background-image:url("ticket-bg.png");
+  background-size:cover;
+  background-position:center; 
+  border-radius:18px; 
+  overflow:hidden;
+}
+
+.ticket-content{ 
+  position:relative; 
+  height:100%; 
+}
+
+
+/* ── 🔥 MAIN - Name & Zone Position ───────────────── */
+
+/* === NAME text === */
+#ticketName{
+  position:absolute;
+  left:54.5%;
+  top:49.7%;
+  transform:translate(0,0);
+  font-size:17px;
+  font-weight:400;
+  letter-spacing: -0.075em;
+  white-space:nowrap;
+  color:#000000;
+}
+
+/* === ZONE text === */
+#ticketZone{
+  position:absolute;
+  left:45.5%;
+  top:75%;
+  transform:translate(0,0);
+  font-size:32px;
+  font-weight:600;
+  white-space:nowrap;
+  color:#000000;
+}
+
+
+
+/* Footer not used now but keep for future */
+.ticket-footer{ display:none; }
+
+.back-link{
+  display:inline-block;
+  font-size:12px;
+  color:#9ca3af;
+  cursor:pointer;
+  text-decoration:underline;
+  margin-bottom:8px;   
+}
+
+.section-title{
+  font-size:20px;
+  margin-bottom:8px;
+  margin-top:12px;    
+}
+
+.muted{
+  margin-top:8px;   
+}
+
+/* Responsive */
+@media(min-width:700px){
+  .ticket{ width:480px; }
+}
+
+/* Poster Style */
+.poster-img{
+  width:100%;
+  max-width:480px;   
+  border-radius:14px;
+  display:block;
+  margin:0 auto 18px;   
+}
+
+/* Desktop */
+@media(min-width:700px){
+  .poster-img{
+    max-width:600px; 
+  }
+}
+

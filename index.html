@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <title>5STARS 1st Debut Showcase - Ticket Booking</title>
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <link rel="stylesheet" href="style.css" />
+
+  <!-- html2canvas conver tdiv #ticket to PNG -->
+  <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+</head>
+<body>
+  <div class="app-container">
+    <div class="card">
+
+      <!-- Screen 1: Home -->
+      <div class="screen active" id="screen-home">
+        <h1 class="section-title">5STARS 1st Debut Showcase</h1>
+        <p class="muted">
+           <!-- 🖼 Poster -->
+          <img class="poster-img" src="poster-5stars.png" alt="5STARS Poster">
+        <p class="muted">
+        Welcome to 5STARS 1st Debut Showcase.<br>
+        12 December 2025 · 11AM – 5PM<br>
+        MUIC Adityathorn Building, 6th Floor<br>
+        <p class="muted tagline">Book your ticket ✦ Let's make memories!</p>
+
+        <div class="btn-row">
+          <button onclick="goTo('screen-zones')">Buy Now</button>
+        </div>
+      </div>
+
+      <!-- Screen 2: Seat Map / Zone S T A R -->
+      <div class="screen" id="screen-zones">
+        <div class="back-link" onclick="goTo('screen-home')">← Back to Home</div>
+        <h2 class="section-title">Choose Your Zone</h2>
+        <p class="muted">Select one of the 5STARS zones.</p>
+
+        <div class="zones-grid">
+          <div class="zone-btn" data-zone="S">
+            <strong>ZONE S</strong><br />
+            Super Star · Front area
+          </div>
+          <div class="zone-btn" data-zone="T">
+            <strong>ZONE T</strong><br />
+            Twinkle · Close to stage
+          </div>
+          <div class="zone-btn" data-zone="A">
+            <strong>ZONE A</strong><br />
+            Aurora · Middle view
+          </div>
+          <div class="zone-btn" data-zone="R">
+            <strong>ZONE R</strong><br />
+            Ripple · Chill in the back
+          </div>
+        </div>
+
+        <div class="btn-row">
+          <button id="continueToConfirmBtn" disabled>
+            Continue
+          </button>
+        </div>
+      </div>
+
+      <!-- Screen 3: Confirm & Name -->
+      <div class="screen" id="screen-confirm">
+        <div class="back-link" onclick="goTo('screen-zones')">← Back to Seat Map</div>
+        <h2 class="section-title">Confirm Your Booking</h2>
+
+        <p class="muted">
+          Selected Zone: <strong id="selectedZoneText">-</strong>
+        </p>
+
+        <label>
+          Your Name
+          <input type="text" id="nameInput" placeholder="Enter your name" />
+        </label>
+
+        <div class="btn-row">
+          <button onclick="goToTicket()">Book</button>
+        </div>
+      </div>
+
+      <!-- Screen 4: Ticket -->
+      <div class="screen" id="screen-ticket">
+        <div class="back-link" onclick="goTo('screen-home')">← Back to Home</div>
+        <h2 class="section-title">Your Ticket</h2>
+        <p class="muted">Show this ticket at the entrance or save it as an image.</p>
+
+        <div class="ticket-wrapper">
+          <div class="ticket" id="ticket">
+            <div class="ticket-overlay"></div>
+
+              <!-- NAME + ZONE -->
+              <div class="ticket-content">
+                <div id="ticketName">NAME HERE</div>
+                <div id="ticketZone">ZONE</div>
+                </div>
+
+
+                <!-- Zone footer -->
+                <div class="ticket-footer">
+                    <div>
+                    <div class="ticket-value" id="ticketZone">-</div>
+                    </div>
+                </div>
+                </div>
+
+
+          <button id="downloadTicketBtn">Download Ticket (PNG)</button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+
+  <script src="script.js"></script>
+</body>
+</html>
